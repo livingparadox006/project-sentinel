@@ -247,3 +247,51 @@ Keep overlays in the lower-left, 8% margin, 32 px, semibold, white on a 60% navy
 - Slides as stills: export slide 1, 2, 3, 4, 5, 8, 9, 10, 12, 16 at 1920×1080 for overlays.
 - QR: points to the live dashboard.
 - Contact: `subashchanderboss555@gmail.com` · Team ID `TRIV224`.
+
+---
+
+## 8. Final cut as recorded (1:58)
+
+The submitted video is a **1:58 animated walkthrough** of the deck (1280×720, 30 fps, H.264 + AAC mono). Narration was generated with a neural male voice and **timed to the actual scene cuts**, not dropped in at 0:00.
+
+Files:
+
+- `PROJECT SENTINEL - Demo Final.mp4` — primary (en-US-AndrewNeural)
+- `PROJECT SENTINEL - Demo Final (Brian alt).mp4` — alternate voice (en-US-BrianNeural)
+
+### Scene map and narration
+
+| In | Scene | Voiceover |
+|---|---|---|
+| 0:00 | Live dashboard | At two a.m., an alert is not an answer. Someone still has to find out what broke. |
+| 0:08 | Title card | Team Spartans presents Project Sentinel. |
+| 0:12 | Detection is solved. Operation is not. | Monitoring tools watch. People operate. Alerts pile up, recovery is manual, and one config line can take production down. |
+| 0:22 | Five-stage loop | Five stages: detect, diagnose, decide, act, verify. The AI explains; the system decides. |
+| 0:31 | Two real failures / ACT 1 | Two real failures, repaired live. First: CPU runaway. |
+| 0:36 | CPU fault → Tiger approval → recovered | One click injects a real fault — a busy thread pins the CPU. Sentinel detects sustained load, explains the loop, and proposes a restart at Tiger level. Approve once. It executes, re-measures, and proves recovery. |
+| 0:52 | Change Guard → Demon → apply → recovery | Second: a bad config change. Change Guard predicts the blast radius and flags it Demon before it ships. We apply it anyway. The service breaks — Sentinel reverts it, and proves recovery. |
+| 1:08 | God lockdown | Anything that could destroy data is refused. God level means containment, never destruction. |
+| 1:18 | Beast scale (Wolf → God) | Every action sits on a beast scale, from Wolf to God. The AI can only raise risk, never lower it. |
+| 1:28 | 200 playbooks · 39 domains | Two hundred playbooks, thirty-nine domains. |
+| 1:32 | Incident inbox | Every incident arrives as a decision: what happened, how to fix it, what is pending. |
+| 1:38 | Evidence-only → allowlisted → hash-chained | The model cites evidence; actions are allowlisted. |
+| 1:42 | One service, one process | One service, one process, on Render. |
+| 1:46 | 7/7 × 5 | Seven scenarios, five dimensions — seven out of seven, every time. |
+| 1:52 | QR + live URL + team | Project Sentinel is live right now. Scan the code, and break it yourself. |
+
+### Audio spec
+
+- −16 LUFS integrated, −1.7 dB true peak, no clipping.
+- Mono 44.1 kHz AAC at 192 kbps (source voice is mono, so stereo buys nothing).
+- Video stream copied from the original recording — no re-encode, no quality loss.
+
+### To rebuild
+
+The build script lives at `/tmp/sentinel_vo/build_final.py` (session-local). It uses
+`edge-tts` for the voice, `numpy` for sample-accurate placement, and `imageio-ffmpeg`
+for muxing. Install with:
+
+```bash
+pip install edge-tts imageio-ffmpeg numpy
+python build_final.py
+```

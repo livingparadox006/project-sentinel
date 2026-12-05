@@ -17,3 +17,6 @@ Screenshot*.png
 
 # Office lock files
 ~$*
+
+# source recording (audio added separately)
+demo video.mp4
