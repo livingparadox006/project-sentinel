@@ -5,6 +5,9 @@ runs in-process on `127.0.0.1:9000`, so the public instance is fully interactive
 
 Repository: <https://github.com/livingparadox006/project-sentinel>
 
+**Deployed instance:** <https://project-sentinel-lia3.onrender.com>
+(Render service `srv-dca4m4qvcj2c73det1h0`, region Singapore, free plan)
+
 ## Option A — Blueprint (recommended, ~2 minutes)
 
 1. Open <https://render.com/deploy?repo=https://github.com/livingparadox006/project-sentinel>

@@ -2,6 +2,8 @@
 
 **AI-powered autonomous operations: detect · explain · repair · verify.**
 
+**Live demo:** <https://project-sentinel-lia3.onrender.com> — free tier, so the first request may take ~30 s to wake.
+
 Built for **TRIVORA 2026** (Generative AI × Cloud, 5–6 Dec 2026) · Challenge: **PROJECT SENTINEL** (Autonomous AI Operations)
 
 **Team (4):** Subash Chandra Bose S B G (leader) · Muralibabu K · Priyadharshini S · Madhusri G
@@ -75,7 +77,8 @@ Never commit keys. `.env` is gitignored.
 
 `eval` runs 7 real scenarios against the live demo app and scores: **detected · RCA · evidence · action · recovered**.
 
-Latest run: **7/7 · 7/7 · 7/7 · 7/7 · 7/7** (template diagnosis; LLM keys improve the RCA quality further).
+Latest run: **7/7 · 7/7 · 7/7 · 7/7 · 7/7** — verified both locally and on the deployed
+Render instance (44 s per full suite; template diagnosis, LLM keys improve the RCA quality further).
 
 ## Architecture
 
