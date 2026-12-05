@@ -258,6 +258,7 @@ Files:
 
 - `PROJECT SENTINEL - Demo Final.mp4` — primary (en-US-AndrewNeural)
 - `PROJECT SENTINEL - Demo Final (Brian alt).mp4` — alternate voice (en-US-BrianNeural)
+- `docs/demo-subtitles.srt` — the 12 burned-in cues, for re-use or re-upload
 
 ### Scene map and narration
 
@@ -270,7 +271,7 @@ Files:
 | 0:31 | Two real failures / ACT 1 | Two real failures, repaired live. First: CPU runaway. |
 | 0:36 | CPU fault → Tiger approval → recovered | One click injects a real fault — a busy thread pins the CPU. Sentinel detects sustained load, explains the loop, and proposes a restart at Tiger level. Approve once. It executes, re-measures, and proves recovery. |
 | 0:52 | Change Guard → Demon → apply → recovery | Second: a bad config change. Change Guard predicts the blast radius and flags it Demon before it ships. We apply it anyway. The service breaks — Sentinel reverts it, and proves recovery. |
-| 1:08 | God lockdown | Anything that could destroy data is refused. God level means containment, never destruction. |
+| 1:08 | God lockdown → unlock | Anything that could destroy data is refused. God level means containment, never destruction. The code is accepted and the lock is released. |
 | 1:18 | Beast scale (Wolf → God) | Every action sits on a beast scale, from Wolf to God. The AI can only raise risk, never lower it. |
 | 1:28 | 200 playbooks · 39 domains | Two hundred playbooks, thirty-nine domains. |
 | 1:32 | Incident inbox | Every incident arrives as a decision: what happened, how to fix it, what is pending. |
@@ -279,19 +280,30 @@ Files:
 | 1:46 | 7/7 × 5 | Seven scenarios, five dimensions — seven out of seven, every time. |
 | 1:52 | QR + live URL + team | Project Sentinel is live right now. Scan the code, and break it yourself. |
 
+### Subtitles
+
+The original recording had step captions that changed every 1–2 seconds — over 370 words per
+minute in the demo section, which no natural voice can read. So the captions were replaced
+during the two demo acts (0:35–1:18):
+
+- The old caption band is softened with a box blur.
+- New subtitles transcribe the narration **word for word**, timed from the TTS sentence
+  boundaries, so voice and text always agree.
+- Slide sections keep their own large typography; no duplicate subtitles are drawn over them.
+
 ### Audio spec
 
 - −16 LUFS integrated, −1.7 dB true peak, no clipping.
 - Mono 44.1 kHz AAC at 192 kbps (source voice is mono, so stereo buys nothing).
-- Video stream copied from the original recording — no re-encode, no quality loss.
+- Video re-encoded at CRF 19 so the subtitle band can be composited; source is 720p30.
 
 ### To rebuild
 
-The build script lives at `/tmp/sentinel_vo/build_final.py` (session-local). It uses
-`edge-tts` for the voice, `numpy` for sample-accurate placement, and `imageio-ffmpeg`
-for muxing. Install with:
+The build script lives at `/tmp/sentinel_vo/build_subs.py` (session-local). It uses
+`edge-tts` (sentence boundaries for cue timing), `numpy` for sample-accurate placement,
+and `imageio-ffmpeg` for the blur, subtitle burn-in and mux. Install with:
 
 ```bash
 pip install edge-tts imageio-ffmpeg numpy
-python build_final.py
+python build_subs.py
 ```
