@@ -111,6 +111,7 @@ interactive (fault injection, eval suite, lockdown) with no second server.
 4. Deploy → you get a public URL like `https://project-sentinel.onrender.com`.
 
 `render.yaml` and a `Dockerfile` (also embedded-demo mode) are included.
+Step-by-step guide: [`docs/deployment.md`](docs/deployment.md).
 Free-tier notes: the instance sleeps after ~15 min idle (first request wakes it in ~30 s) and
 the SQLite file resets on redeploy/restart — fine for a demo, documented in
 [`docs/architecture.md`](docs/architecture.md).
