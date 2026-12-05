@@ -162,7 +162,7 @@ def run_all():
             "CPU loop", lambda: _demo("/fault/cpu", params={"seconds": 25}),
             {"cpu_high", "cpu_spike"}, "CPU", {"restart_service"}))
         rows.append(_resource_scenario(
-            "Memory leak", lambda: _demo("/fault/memory", params={"mb": 300}),
+            "Memory leak", lambda: _demo("/fault/memory", params={"mb": 260}),
             {"memory_leak"}, "RAM", {"restart_service", "clear_cache"}))
         rows.append(_resource_scenario(
             "Service down", lambda: httpx.post(f"{config.DEMO_URL}/fault/config",

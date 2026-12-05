@@ -7,9 +7,14 @@ services:
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /api/overview
     envVars:
+      # Single free-tier service: the instrumented demo app runs in-process.
+      - key: SENTINEL_EMBED_DEMO
+        value: "1"
+      - key: DEMO_URL
+        value: http://127.0.0.1:9000
+      - key: SENTINEL_UNLOCK_CODE
+        sync: false
       - key: GEMINI_API_KEY
         sync: false
       - key: GROQ_API_KEY
-        sync: false
-      - key: SENTINEL_UNLOCK_CODE
         sync: false

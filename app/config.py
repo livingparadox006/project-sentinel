@@ -8,7 +8,11 @@ WEB_DIR = ROOT / "web"
 DB_PATH = Path(os.environ.get("SENTINEL_DB", DATA_DIR / "sentinel.db"))
 PLAYBOOKS_PATH = DATA_DIR / "playbooks.json"
 
-DEMO_URL = os.environ.get("DEMO_URL", "http://127.0.0.1:9000")
+DEMO_PORT = int(os.environ.get("DEMO_PORT", 9000))
+# In the cloud (single free-tier service) we run the demo app in-process.
+EMBED_DEMO = os.environ.get("SENTINEL_EMBED_DEMO", "0") == "1"
+DEMO_URL = os.environ.get(
+    "DEMO_URL", f"http://127.0.0.1:{DEMO_PORT}" if EMBED_DEMO else "http://127.0.0.1:9000")
 HOST = os.environ.get("SENTINEL_HOST", "0.0.0.0")
 PORT = int(os.environ.get("SENTINEL_PORT", 8000))
 

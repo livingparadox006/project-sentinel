@@ -173,7 +173,7 @@ def fault_cpu(seconds: int = 60):
 
 
 @app.get("/fault/memory")
-def fault_memory(mb: int = 300):
+def fault_memory(mb: int = 260):
     for _ in range(mb):
         MEM_HOLD.append(bytearray(1024 * 1024))  # distinct 1 MB blocks = real RSS growth
     with STATE_LOCK:

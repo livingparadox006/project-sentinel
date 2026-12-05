@@ -2,6 +2,8 @@
 import asyncio
 import contextlib
 import json
+import threading
+import time
 
 import httpx
 from fastapi import FastAPI, Request
@@ -12,14 +14,33 @@ from . import (audit, change_guard, collector, config, db, engine, evals,
                lockdown, notifier, playbooks)
 
 
+def _start_embedded_demo():
+    """Run the instrumented demo app in this same process (cloud single-service mode)."""
+    import uvicorn
+
+    from demo_app.app import app as demo_app
+
+    server = uvicorn.Server(uvicorn.Config(
+        demo_app, host="127.0.0.1", port=config.DEMO_PORT, log_level="warning"))
+    threading.Thread(target=server.run, daemon=True, name="embedded-demo").start()
+    for _ in range(50):
+        try:
+            if httpx.get(f"{config.DEMO_URL}/health", timeout=0.5).status_code < 600:
+                return
+        except Exception:
+            time.sleep(0.1)
+
+
 @contextlib.asynccontextmanager
 async def lifespan(app):
     db.init_db()
     playbooks.seed()
+    if config.EMBED_DEMO:
+        await asyncio.to_thread(_start_embedded_demo)
     if not db.row("SELECT id FROM servers LIMIT 1"):
         db.execute(
             "INSERT INTO servers (name, host, port, user, auth_method, status, created_at) VALUES (?,?,?,?,?,?,?)",
-            ("demo-server", "127.0.0.1", 9000, "demo", "local", "online", db.now()),
+            ("demo-server", "127.0.0.1", config.DEMO_PORT, "demo", "local", "online", db.now()),
         )
     tasks = [asyncio.create_task(monitor_loop()), asyncio.create_task(approval_watcher())]
     yield
