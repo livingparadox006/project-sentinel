@@ -6,7 +6,7 @@
 
 Built for **TRIVORA 2026** (Generative AI × Cloud, 5–6 Dec 2026) · Challenge: **PROJECT SENTINEL** (Autonomous AI Operations)
 
-**Team (4):** Subash Chandra Bose S B G (leader) · Muralibabu K · Priyadharshini S · Madhusri G
+**Team Spartans (TRIV224):** Subash Chandra Bose S B G (leader) · Muralibabu K · Priyadharshini S · Madhusri G
 
 ---
 

@@ -29,6 +29,7 @@ LIVE = "https://project-sentinel-lia3.onrender.com"
 GITHUB = "https://github.com/livingparadox006/project-sentinel"
 EMAIL = "subashchanderboss555@gmail.com"
 TEAM_ID = "TRIV224"
+TEAM_NAME = "Spartans"
 
 # ---------------------------------------------------------------- design system
 W, H = 13.333, 7.5
@@ -167,9 +168,9 @@ def bullets(slide, x, y, w, h, items, size=11, color=TEXT,
     return tb
 
 
-def footer(slide, num):
+def footer(slide, num, left="PROJECT SENTINEL  ·  SPARTANS  ·  TRIV224"):
     shape(slide, MSO_SHAPE.RECTANGLE, M, 6.95, CW, 0.012, fill=STROKE)
-    text(slide, M, 7.03, 6.2, 0.24, "PROJECT SENTINEL  ·  TEAM TRIV224",
+    text(slide, M, 7.03, 6.6, 0.24, left,
          8.5, MUTED, bold=True, spc=1.1)
     text(slide, 10.6, 7.03, 2.03, 0.24, f"{num:02d} / 10",
          8.5, MUTED, align=PP_ALIGN.RIGHT, spc=0.8)
@@ -239,58 +240,47 @@ def make_qr():
 
 # ---------------------------------------------------------------- slides
 def slide_title(prs):
+    """Team-only cover: no project information on slide 1."""
     s = new_slide(prs)
-    shape(s, MSO_SHAPE.OVAL, 9.15, -1.7, 6.2, 6.2, fill=None, line=STROKE, line_w=1.0, decor=True)
-    shape(s, MSO_SHAPE.OVAL, 10.15, 0.05, 4.25, 4.25, fill=None, line=STROKE, line_w=1.0, decor=True)
 
-    text(s, M, 0.82, 8.8, 0.3, "TRIVORA 2026  ·  GENERATIVE AI × CLOUD",
+    # team emblem
+    shape(s, MSO_SHAPE.HEXAGON, 9.2, 1.18, 3.3, 3.75, fill=None, line=CYAN, line_w=1.5)
+    shape(s, MSO_SHAPE.HEXAGON, 9.65, 1.6, 2.4, 2.9, fill=PANEL, line=STROKE)
+    text(s, 9.65, 1.6, 2.4, 2.9, "S", 96, CYAN, bold=True,
+         align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+    text(s, M, 1.0, 8.2, 0.3, "TRIVORA 2026  ·  TEAM PRESENTATION",
          11, CYAN, bold=True, spc=1.7)
-    text(s, M, 1.2, 9.0, 0.95, "PROJECT SENTINEL", 50, TEXT, bold=True)
-    shape(s, MSO_SHAPE.RECTANGLE, M, 2.24, 1.65, 0.07, fill=CYAN)
-    text(s, M, 2.48, 8.35, 0.9,
-         "Autonomous AI operations that detect, explain, repair — and prove it worked.",
-         18, MUTED, line_spacing=1.12)
+    text(s, M, 1.32, 8.2, 1.2, "SPARTANS", 72, TEXT, bold=True)
+    shape(s, MSO_SHAPE.RECTANGLE, M, 2.62, 1.65, 0.07, fill=CYAN)
 
-    panel(s, M, 3.55, 2.05, 0.44, fill=PANEL, line=CYAN, radius=0.5)
-    text(s, M, 3.55, 2.05, 0.44, "TEAM TRIV224", 10.5, CYAN, bold=True,
+    panel(s, M, 2.95, 2.45, 0.44, fill=PANEL, line=CYAN, radius=0.5)
+    text(s, M, 2.95, 2.45, 0.44, "TEAM ID  ·  TRIV224", 10.5, CYAN, bold=True,
          align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, spc=1.2)
-    text(s, M + 2.25, 3.6, 5.8, 0.34,
-         "24-hour build  ·  4 members  ·  1 autonomous loop", 11, MUTED,
-         anchor=MSO_ANCHOR.MIDDLE)
 
-    text(s, M, 4.3, 8.7, 0.3, "Subash Chandra Bose S B G  ·  Muralibabu K",
-         12, TEXT, bold=True)
-    text(s, M, 4.64, 8.7, 0.3, "Priyadharshini S  ·  Madhusri G", 12, TEXT, bold=True)
-
-    links = [
-        ("LIVE DEMO", "project-sentinel-lia3.onrender.com"),
-        ("GITHUB", "github.com/livingparadox006/project-sentinel"),
-        ("CONTACT", EMAIL),
+    text(s, M, 3.72, 5.0, 0.24, "TEAM MEMBERS", 8.5, MUTED, bold=True, spc=1.4)
+    members = [
+        ("Subash Chandra Bose S B G", True),
+        ("Muralibabu K", False),
+        ("Priyadharshini S", False),
+        ("Madhusri G", False),
     ]
-    for i, (label, value) in enumerate(links):
-        y = 5.18 + i * 0.38
-        text(s, M, y, 1.2, 0.26, label, 8.5, MUTED, bold=True, spc=1.4)
-        text(s, M + 1.25, y - 0.03, 7.4, 0.3, value, 11, CYAN)
+    for i, (name, lead) in enumerate(members):
+        y = 4.02 + i * 0.42
+        parts = [(name, TEXT, True)]
+        if lead:
+            parts.append(("   TEAM LEAD", CYAN, True))
+        rich(s, M, y, 7.0, 0.3, parts, size=14)
 
-    text(s, M, 6.6, 8.6, 0.26,
-         "5–6 December 2026  ·  TRIVORA 2026  ·  Generative AI × Cloud",
+    text(s, M, 5.95, 1.2, 0.24, "CONTACT", 8.5, MUTED, bold=True, spc=1.4)
+    text(s, M + 1.25, 5.92, 6.2, 0.3, EMAIL, 11.5, CYAN)
+
+    text(s, M, 6.55, 8.6, 0.26,
+         "TRIVORA 2026  ·  5–6 December 2026  ·  Generative AI × Cloud",
          9.5, MUTED)
-    footer(s, 1)
+    footer(s, 1, left="SPARTANS  ·  TEAM TRIV224")
 
-    # beast ladder preview
-    text(s, 9.7, 1.28, 2.95, 0.24, "BEAST RISK SCALE", 8.5, MUTED,
-         bold=True, spc=1.4)
-    for i, (name, color, _tier, _ex, gate) in enumerate(BEASTS):
-        y = 1.62 + i * 0.56
-        panel(s, 9.7, y, 2.95, 0.44, fill=PANEL, line=STROKE, radius=0.18)
-        shape(s, MSO_SHAPE.ROUNDED_RECTANGLE, 9.82, y + 0.13, 0.07, 0.18,
-              fill=color, radius=0.5)
-        rich(s, 10.0, y, 2.5, 0.44,
-             [(name, color, True), (f"   {gate}", MUTED, False)],
-             size=9.5, anchor=MSO_ANCHOR.MIDDLE)
-
-    notes(s, "Title. Team TRIV224. Sentinel turns monitoring alerts into verified "
-             "repairs — with a human gate on anything risky. Links are live.")
+    notes(s, "Team-only cover. Spartans, team TRIV224. Four members; "
+             "Subash is the team lead. Project starts on the next slide.")
 
 
 def slide_problem(prs):
@@ -666,9 +656,10 @@ def slide_close(prs):
              bold=(i == 3))
 
     shape(s, MSO_SHAPE.RECTANGLE, M, 4.34, 7.4, 0.012, fill=STROKE)
-    text(s, M, 4.52, 7.4, 0.28, "Team", 8.5, MUTED, bold=True, spc=1.4)
-    text(s, M, 4.82, 7.4, 0.3, "Subash Chandra Bose S B G  ·  Muralibabu K", 12, TEXT, bold=True)
-    text(s, M, 5.16, 7.4, 0.3, "Priyadharshini S  ·  Madhusri G", 12, TEXT, bold=True)
+    text(s, M, 4.52, 7.4, 0.26, "TEAM", 8.5, MUTED, bold=True, spc=1.4)
+    text(s, M, 4.8, 7.4, 0.3, "Spartans", 14, CYAN, bold=True)
+    text(s, M, 5.18, 7.4, 0.3, "Subash Chandra Bose S B G  ·  Muralibabu K", 11.5, TEXT, bold=True)
+    text(s, M, 5.5, 7.4, 0.3, "Priyadharshini S  ·  Madhusri G", 11.5, TEXT, bold=True)
     text(s, M, 6.35, 8.0, 0.34,
          "Detect · Explain · Repair · Verify — with humans in control.",
          13, CYAN, bold=True)
@@ -800,7 +791,7 @@ def main():
     cp = prs.core_properties
     cp.title = "PROJECT SENTINEL — Autonomous AI Operations"
     cp.subject = "TRIVORA 2026 · Generative AI × Cloud · Team TRIV224"
-    cp.author = "Team TRIV224 — Subash Chandra Bose S B G, Muralibabu K, Priyadharshini S, Madhusri G"
+    cp.author = "Team Spartans (TRIV224) — Subash Chandra Bose S B G, Muralibabu K, Priyadharshini S, Madhusri G"
     cp.keywords = "AIOps, self-healing, AI, cloud, risk, hackathon"
     cp.comments = "10-slide pitch deck. Morph transitions enabled."
 

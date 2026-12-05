@@ -43,4 +43,4 @@ An AI-powered autonomous operations system that can:
 
 ## Team
 
-Subash Chandra Bose S B G (leader) · Muralibabu K · Priyadharshini S · Madhusri G
+**Team Spartans (TRIV224):** Subash Chandra Bose S B G (leader) · Muralibabu K · Priyadharshini S · Madhusri G
