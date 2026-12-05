@@ -96,6 +96,8 @@ Demo app (instrumented, fault injection)  ←HTTP→  Sentinel (FastAPI)
                                                          SQLite
 ```
 
+Pitch deck: [`PROJECT SENTINEL - Pitch Deck.pptx`](PROJECT%20SENTINEL%20-%20Pitch%20Deck.pptx) (10 slides, 16:9, Morph transitions).
+
 Full details in [`docs/architecture.md`](docs/architecture.md) and [`docs/ai-implementation.md`](docs/ai-implementation.md).
 
 ## Deploy (cloud requirement)
