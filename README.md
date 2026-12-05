@@ -104,6 +104,8 @@ Demo app (instrumented, fault injection)  ←HTTP→  Sentinel (FastAPI)
 
 Pitch deck: [`PROJECT SENTINEL - Pitch Deck.pptx`](PROJECT%20SENTINEL%20-%20Pitch%20Deck.pptx) (16 slides, 16:9, Morph transitions).
 
+Demo video script: [`docs/video-script.md`](docs/video-script.md) (shot-by-shot narration, exact demo click path, 60-second cut).
+
 Full details in [`docs/architecture.md`](docs/architecture.md) and [`docs/ai-implementation.md`](docs/ai-implementation.md).
 
 ## Deploy (cloud requirement)
