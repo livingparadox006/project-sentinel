@@ -8,3 +8,9 @@ data/*.db-*
 demo_app/config.json
 *.log
 .DS_Store
+
+# Windows metadata
+*:Zone.Identifier
+
+# screenshots / local artifacts
+Screenshot*.png
