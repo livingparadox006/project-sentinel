@@ -97,19 +97,30 @@ Full details in [`docs/architecture.md`](docs/architecture.md) and [`docs/ai-imp
 
 ## Deploy (cloud requirement)
 
-1. Push this repo to GitHub.
-2. On [Render](https://render.com): **New → Web Service** → connect the repo.
-3. Build: `pip install -r requirements.txt` · Start: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
-4. Add `GEMINI_API_KEY` / `GROQ_API_KEY` as environment variables (never in the repo).
-5. Deploy → you get a public URL.
+The app deploys as **one free service**: when `SENTINEL_EMBED_DEMO=1`, Sentinel starts the
+instrumented demo app in-process on `127.0.0.1:9000`, so the public instance is fully
+interactive (fault injection, eval suite, lockdown) with no second server.
 
-`render.yaml` and a `Dockerfile` are included.
+1. Push this repo to GitHub (already done: `livingparadox006/project-sentinel`).
+2. On [Render](https://render.com): **New → Blueprint** → connect the repo (uses `render.yaml`),
+   or **New → Web Service** with:
+   - Build: `pip install -r requirements.txt`
+   - Start: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+   - Env: `SENTINEL_EMBED_DEMO=1`, `DEMO_URL=http://127.0.0.1:9000`
+3. Add `GEMINI_API_KEY` / `GROQ_API_KEY` as environment variables (never in the repo).
+4. Deploy → you get a public URL like `https://project-sentinel.onrender.com`.
+
+`render.yaml` and a `Dockerfile` (also embedded-demo mode) are included.
+Free-tier notes: the instance sleeps after ~15 min idle (first request wakes it in ~30 s) and
+the SQLite file resets on redeploy/restart — fine for a demo, documented in
+[`docs/architecture.md`](docs/architecture.md).
 
 ## API (main endpoints)
 
 ```
 GET  /api/overview                 system + incidents + lockdown state
 GET  /api/incidents[/{id}]         incidents with evidence, actions, verifications, timeline
+GET  /api/incidents/{id}/postmortem  Markdown postmortem export
 GET  /api/approvals               pending approvals
 POST /api/approvals/{id}/decide    {decision, by, note}
 GET  /api/audit[/verify]          hash-chained audit + integrity check

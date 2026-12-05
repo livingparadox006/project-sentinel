@@ -111,3 +111,22 @@ The executor rejects any action not in the catalog.
 - Crash: marks the service down until restarted
 - Errors: forces 500 responses
 - Config: reads/writes `config.json` at runtime (e.g. `workers: 0` breaks the service)
+
+## Deployment topology
+
+| Mode | How | Use |
+|---|---|---|
+| Local demo | `scripts/run_demo.sh` → two processes (:8000, :9000) | development |
+| Cloud single service | `SENTINEL_EMBED_DEMO=1` → demo app runs in-process on 127.0.0.1:9000 | Render free tier |
+
+In embedded mode the demo's uvicorn server runs on a daemon thread inside Sentinel's process,
+so every dashboard control, approval and eval scenario behaves exactly like the local demo.
+
+**Free-tier trade-offs (documented honestly):** the instance sleeps after idle, and SQLite lives
+on ephemeral disk, so history resets on redeploy. Production would use Postgres and a paid
+always-on instance.
+
+## Postmortems
+
+`GET /api/incidents/{id}/postmortem` renders a Markdown postmortem (root cause, evidence,
+actions, verification, timeline) and the incident view has a one-click **Export postmortem** button.

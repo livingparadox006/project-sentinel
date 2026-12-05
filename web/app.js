@@ -190,7 +190,24 @@ async function openIncident(id) {
     <div class="timeline">
       ${d.timeline.map((t) => `<div class="tl"><b>${esc(t.event)}</b>
         <span class="muted">· ${esc(t.actor)} · ${timeAgo(t.ts)}</span></div>`).join("") || `<div class="muted">no events</div>`}
+    </div>
+
+    <div class="buttons" style="margin-top:14px">
+      <button onclick="downloadPostmortem(${inc.id})">⬇ Export postmortem (.md)</button>
     </div>`;
+}
+
+async function downloadPostmortem(id) {
+  const d = await api(`/api/incidents/${id}/postmortem`);
+  const blob = new Blob([d.markdown], { type: "text/markdown" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `incident-${id}-postmortem.md`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(a.href);
+  toast("Postmortem exported");
 }
 
 async function decide(approvalId, decision) {
