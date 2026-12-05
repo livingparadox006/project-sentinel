@@ -43,6 +43,27 @@ MEM_HOLD = []  # kept alive on purpose
 CPU = {"pct": 0.0, "last_proc": time.process_time(), "last_wall": time.time()}
 
 
+def _cpu_quota():
+    """Cores available to this container (cgroup quota). None = no limit."""
+    try:
+        quota, period = Path("/sys/fs/cgroup/cpu.max").read_text().split()
+        if quota != "max":
+            return int(quota) / int(period)
+    except Exception:
+        pass
+    try:
+        q = int(Path("/sys/fs/cgroup/cpu/cpu.cfs_quota_us").read_text())
+        p = int(Path("/sys/fs/cgroup/cpu/cpu.cfs_period_us").read_text())
+        if q > 0 and p > 0:
+            return q / p
+    except Exception:
+        pass
+    return None
+
+
+CPU_QUOTA = _cpu_quota()
+
+
 def _cpu_sampler():
     while True:
         time.sleep(1.0)
@@ -50,7 +71,11 @@ def _cpu_sampler():
             now_proc, now_wall = time.process_time(), time.time()
             dp = now_proc - CPU["last_proc"]
             dw = now_wall - CPU["last_wall"] or 1.0
-            CPU["pct"] = max(0.0, min(100.0, dp / dw * 100.0))
+            pct = dp / dw * 100.0
+            if CPU_QUOTA:
+                # e.g. Render free = 0.1 core: 10% of the machine is 100% of our slice
+                pct /= CPU_QUOTA
+            CPU["pct"] = max(0.0, min(100.0, pct))
             CPU["last_proc"], CPU["last_wall"] = now_proc, now_wall
 
 
@@ -105,7 +130,6 @@ def _rss_mb():
 @app.on_event("startup")
 def _startup():
     STATE["config"] = _load_config()
-    threading.Thread(target=_cpu_sampler, daemon=True).start()
 
 
 # ---------------------------------------------------------------- endpoints
