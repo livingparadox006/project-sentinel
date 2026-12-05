@@ -248,16 +248,17 @@ def slide_title(prs):
     shape(s, MSO_SHAPE.HEXAGON, 9.65, 1.6, 2.4, 2.9, fill=PANEL, line=STROKE)
     text(s, 9.65, 1.6, 2.4, 2.9, "S", 96, CYAN, bold=True,
          align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
-    text(s, M, 1.0, 8.2, 0.3, "TRIVORA 2026  ·  TEAM PRESENTATION",
+    text(s, M, 0.9, 8.2, 0.26, "TRIVORA 2026  ·  GENERATIVE AI × CLOUD",
          11, CYAN, bold=True, spc=1.7)
-    text(s, M, 1.32, 8.2, 1.2, "SPARTANS", 72, TEXT, bold=True)
-    shape(s, MSO_SHAPE.RECTANGLE, M, 2.62, 1.65, 0.07, fill=CYAN)
+    text(s, M, 1.2, 8.4, 0.78, "PROJECT SENTINEL", 46, TEXT, bold=True)
+    shape(s, MSO_SHAPE.RECTANGLE, M, 2.06, 1.65, 0.07, fill=CYAN)
 
-    panel(s, M, 2.95, 2.45, 0.44, fill=PANEL, line=CYAN, radius=0.5)
-    text(s, M, 2.95, 2.45, 0.44, "TEAM ID  ·  TRIV224", 10.5, CYAN, bold=True,
+    text(s, M, 2.24, 2.85, 0.46, "SPARTANS", 28, CYAN, bold=True, spc=1.2)
+    panel(s, 3.75, 2.24, 2.45, 0.46, fill=PANEL, line=CYAN, radius=0.5)
+    text(s, 3.75, 2.24, 2.45, 0.46, "TEAM ID  ·  TRIV224", 10.5, CYAN, bold=True,
          align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, spc=1.2)
 
-    text(s, M, 3.72, 5.0, 0.24, "TEAM MEMBERS", 8.5, MUTED, bold=True, spc=1.4)
+    text(s, M, 2.98, 5.0, 0.24, "TEAM MEMBERS", 8.5, MUTED, bold=True, spc=1.4)
     members = [
         ("Subash Chandra Bose S B G", True),
         ("Muralibabu K", False),
@@ -265,22 +266,22 @@ def slide_title(prs):
         ("Madhusri G", False),
     ]
     for i, (name, lead) in enumerate(members):
-        y = 4.02 + i * 0.42
+        y = 3.28 + i * 0.42
         parts = [(name, TEXT, True)]
         if lead:
             parts.append(("   TEAM LEAD", CYAN, True))
         rich(s, M, y, 7.0, 0.3, parts, size=14)
 
-    text(s, M, 5.95, 1.2, 0.24, "CONTACT", 8.5, MUTED, bold=True, spc=1.4)
-    text(s, M + 1.25, 5.92, 6.2, 0.3, EMAIL, 11.5, CYAN)
+    text(s, M, 5.28, 1.2, 0.24, "CONTACT", 8.5, MUTED, bold=True, spc=1.4)
+    text(s, M + 1.25, 5.25, 6.2, 0.3, EMAIL, 11.5, CYAN)
 
     text(s, M, 6.55, 8.6, 0.26,
          "TRIVORA 2026  ·  5–6 December 2026  ·  Generative AI × Cloud",
          9.5, MUTED)
     footer(s, 1, left="SPARTANS  ·  TEAM TRIV224")
 
-    notes(s, "Team-only cover. Spartans, team TRIV224. Four members; "
-             "Subash is the team lead. Project starts on the next slide.")
+    notes(s, "Title slide: PROJECT SENTINEL, team Spartans (TRIV224). Four members; "
+             "Subash is the team lead. Problem starts on the next slide.")
 
 
 def slide_problem(prs):
