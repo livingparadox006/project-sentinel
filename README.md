@@ -10,6 +10,20 @@ Built for **TRIVORA 2026** (Generative AI × Cloud, 5–6 Dec 2026) · Challenge
 
 ---
 
+## Submission checklist
+
+| Deliverable | Where |
+|---|---|
+| Working prototype | Live: <https://project-sentinel-lia3.onrender.com> · Local: `./scripts/run_demo.sh` |
+| Cloud deployment | Render, Singapore, free plan, HTTPS |
+| Architecture documentation | [`docs/architecture.md`](docs/architecture.md) |
+| AI implementation | [`docs/ai-implementation.md`](docs/ai-implementation.md) |
+| Reproducible demonstration | **Demo in 2 minutes** below · [`docs/video-script.md`](docs/video-script.md) |
+| Source code + setup | This repository, `README.md` |
+| Pitch deck | [`PROJECT SENTINEL - Pitch Deck.pptx`](PROJECT%20SENTINEL%20-%20Pitch%20Deck.pptx) |
+| Disclosures | FastAPI · Uvicorn · httpx · Gemini/Groq · references in `docs/ai-implementation.md` |
+| Team | Spartans · **TRIV224** · 4 members |
+
 ## What it does
 
 Sentinel watches a server/application, and when something breaks it:
@@ -77,6 +91,7 @@ Never commit keys. `.env` is gitignored.
 5. **Change Guard** tab: paste `{"workers": 0}` → Sentinel warns 👹 DEMON before you apply it.
 6. Click **Apply anyway** → the service breaks → Sentinel detects and repairs it.
 7. **🌌 Simulate God threat** → the system locks, traffic is cut, and only the unlock code releases it.
+   Demo unlock code: `SENTINEL-2026`.
 8. **Eval** tab → run the scored evaluation.
 
 ## Scored evaluation
