@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sentinel · AI Operations</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div id="lockdown-banner" class="lockdown hidden">
+    <div class="lockdown-title">🌌 GOD-LEVEL THREAT CONTAINED</div>
+    <div class="lockdown-sub">System locked · traffic blocked · manual repair by the official team required</div>
+    <div class="lockdown-form">
+      <input id="unlock-code" placeholder="unlock code" />
+      <input id="unlock-by" placeholder="your name" />
+      <button onclick="unlock()">Unlock</button>
+    </div>
+  </div>
+
+  <header>
+    <div class="brand">
+      <span class="brand-main">SENTINEL</span>
+      <span class="brand-sub">AI Operations · detect · explain · repair · verify</span>
+    </div>
+    <nav id="tabs">
+      <button data-tab="overview" class="active">Overview</button>
+      <button data-tab="incidents">Incidents</button>
+      <button data-tab="approvals">Approvals <span id="badge-approvals" class="badge hidden">0</span></button>
+      <button data-tab="audit">Audit</button>
+      <button data-tab="guard">Change Guard</button>
+      <button data-tab="notifications">Notifications</button>
+      <button data-tab="knowledge">Knowledge</button>
+      <button data-tab="eval">Eval</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- OVERVIEW -->
+    <section id="tab-overview" class="tab active">
+      <div class="cards" id="health-cards"></div>
+
+      <div class="row">
+        <div class="panel">
+          <h2>Beast levels</h2>
+          <table class="table" id="beast-legend"></table>
+        </div>
+        <div class="panel">
+          <h2>Demo controls</h2>
+          <div class="buttons">
+            <button onclick="fault('cpu')">Inject CPU loop</button>
+            <button onclick="fault('memory')">Inject memory leak</button>
+            <button onclick="fault('crash')">Crash service</button>
+            <button onclick="fault('errors')">Burst of errors</button>
+            <button class="ghost" onclick="resetDemo()">Reset demo app</button>
+            <button class="danger" onclick="simulateGod()">🌌 Simulate God threat</button>
+          </div>
+          <p class="muted">Faults are real: a busy thread burns CPU, memory is held, config is broken.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Active incidents</h2>
+        <div id="active-incidents" class="list"></div>
+      </div>
+    </section>
+
+    <!-- INCIDENTS -->
+    <section id="tab-incidents" class="tab">
+      <div class="panel">
+        <h2>All incidents</h2>
+        <div id="incidents-list" class="list"></div>
+      </div>
+      <div class="panel" id="incident-detail-panel">
+        <h2>Incident detail</h2>
+        <div id="incident-detail" class="muted">Pick an incident above.</div>
+      </div>
+    </section>
+
+    <!-- APPROVALS -->
+    <section id="tab-approvals" class="tab">
+      <div class="panel">
+        <h2>Pending approvals</h2>
+        <p class="muted">The agent proposes · you decide. Risky actions never run without approval.</p>
+        <div id="approvals-list" class="list"></div>
+      </div>
+    </section>
+
+    <!-- AUDIT -->
+    <section id="tab-audit" class="tab">
+      <div class="panel">
+        <h2>Audit trail <span id="chain-status" class="pill"></span></h2>
+        <button class="ghost" onclick="verifyChain()">Verify integrity</button>
+        <table class="table" id="audit-table"></table>
+      </div>
+    </section>
+
+    <!-- CHANGE GUARD -->
+    <section id="tab-guard" class="tab">
+      <div class="panel">
+        <h2>Pre-change guard</h2>
+        <p class="muted">Paste a config/code change. Sentinel predicts what could break before you apply it.</p>
+        <label class="muted">Target</label>
+        <input id="guard-target" value="demo_app/config.json" />
+        <label class="muted">Proposed change</label>
+        <textarea id="guard-text" rows="10">{
+  "workers": 0
+}</textarea>
+        <div class="buttons">
+          <button onclick="checkChange()">Check change</button>
+          <button class="danger ghost" onclick="applyChange()">Apply anyway to demo app</button>
+        </div>
+        <div id="guard-verdict"></div>
+      </div>
+    </section>
+
+    <!-- NOTIFICATIONS -->
+    <section id="tab-notifications" class="tab">
+      <div class="panel">
+        <h2>Ranked notifications</h2>
+        <div id="notifications-list" class="list"></div>
+      </div>
+      <div class="panel">
+        <h2>Pending patches</h2>
+        <div id="pending-list" class="list"></div>
+      </div>
+    </section>
+
+    <!-- KNOWLEDGE -->
+    <section id="tab-knowledge" class="tab">
+      <div class="panel">
+        <h2>Playbook knowledge base</h2>
+        <div class="searchbar">
+          <input id="kb-query" placeholder="Describe a problem… (fuzzy matching works)" />
+          <button onclick="searchKb()">Search</button>
+        </div>
+        <div id="kb-results" class="list"></div>
+      </div>
+    </section>
+
+    <!-- EVAL -->
+    <section id="tab-eval" class="tab">
+      <div class="panel">
+        <h2>AI evaluation</h2>
+        <p class="muted">8 real scenarios, scored: detected · RCA · evidence · action · recovered.</p>
+        <button onclick="runEval()" id="eval-btn">Run evaluation</button>
+        <div id="eval-results"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.deps/
+.venv/
+.env
+data/*.db
+data/*.db-*
+demo_app/config.json
+*.log
+.DS_Store
