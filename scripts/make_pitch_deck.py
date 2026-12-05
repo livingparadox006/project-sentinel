@@ -172,21 +172,29 @@ def bullets(slide, x, y, w, h, items, size=11, color=TEXT,
 def footer(slide, num=None, left="PROJECT SENTINEL  ·  SPARTANS  ·  TRIV224"):
     if num is None:
         num = _SLIDE_NO["n"]
-    shape(slide, MSO_SHAPE.RECTANGLE, M, 6.95, CW, 0.012, fill=STROKE)
-    text(slide, M, 7.03, 6.6, 0.24, left,
-         8.5, MUTED, bold=True, spc=1.1)
-    text(slide, 10.6, 7.03, 2.03, 0.24, f"{num:02d} / {TOTAL:02d}",
-         8.5, MUTED, align=PP_ALIGN.RIGHT, spc=0.8)
+    rule = shape(slide, MSO_SHAPE.RECTANGLE, M, 6.95, CW, 0.012, fill=STROKE)
+    rule.name = "FooterRule"
+    left_box = text(slide, M, 7.03, 6.6, 0.24, left,
+                    8.5, MUTED, bold=True, spc=1.1)
+    left_box.name = "FooterLeft"
+    num_box = text(slide, 10.6, 7.03, 2.03, 0.24, f"{num:02d} / {TOTAL:02d}",
+                   8.5, MUTED, align=PP_ALIGN.RIGHT, spc=0.8)
+    num_box.name = "FooterNum"
 
 
 def header(slide, kicker, title, num=None):
-    shape(slide, MSO_SHAPE.HEXAGON, M, 0.42, 0.26, 0.26, fill=CYAN)
-    text(slide, M + 0.38, 0.4, 5.2, 0.3, "PROJECT SENTINEL", 9, MUTED,
-         bold=True, spc=1.6, anchor=MSO_ANCHOR.MIDDLE)
-    text(slide, M, 0.9, 10.5, 0.26, kicker.upper(), 9.5, CYAN,
-         bold=True, spc=1.8)
-    text(slide, M, 1.18, CW, 0.62, title, 28, TEXT, bold=True)
-    shape(slide, MSO_SHAPE.RECTANGLE, M, 1.94, 1.1, 0.05, fill=CYAN)
+    mark = shape(slide, MSO_SHAPE.HEXAGON, M, 0.42, 0.26, 0.26, fill=CYAN)
+    mark.name = "BrandMark"
+    brand = text(slide, M + 0.38, 0.4, 5.2, 0.3, "PROJECT SENTINEL", 9, MUTED,
+                 bold=True, spc=1.6, anchor=MSO_ANCHOR.MIDDLE)
+    brand.name = "Brand"
+    kick = text(slide, M, 0.9, 10.5, 0.26, kicker.upper(), 9.5, CYAN,
+                bold=True, spc=1.8)
+    kick.name = "Kicker"
+    heading = text(slide, M, 1.18, CW, 0.62, title, 28, TEXT, bold=True)
+    heading.name = "Title"
+    rule = shape(slide, MSO_SHAPE.RECTANGLE, M, 1.94, 1.1, 0.05, fill=CYAN)
+    rule.name = "TitleRule"
     footer(slide, num)
 
 
@@ -257,8 +265,10 @@ def slide_title(prs):
          align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
     text(s, M, 0.9, 8.2, 0.26, "TRIVORA 2026  ·  GENERATIVE AI × CLOUD",
          11, CYAN, bold=True, spc=1.7)
-    text(s, M, 1.18, 8.4, 0.95, "PROJECT SENTINEL", 56, TEXT, bold=True)
-    shape(s, MSO_SHAPE.RECTANGLE, M, 2.16, 1.65, 0.07, fill=CYAN)
+    cover_title = text(s, M, 1.18, 8.4, 0.95, "PROJECT SENTINEL", 56, TEXT, bold=True)
+    cover_title.name = "Title"
+    cover_rule = shape(s, MSO_SHAPE.RECTANGLE, M, 2.16, 1.65, 0.07, fill=CYAN)
+    cover_rule.name = "TitleRule"
 
     text(s, M, 2.38, 2.2, 0.36, "SPARTANS", 20, CYAN, bold=True, spc=1.2)
     panel(s, 2.95, 2.35, 2.45, 0.42, fill=PANEL, line=CYAN, radius=0.5)
@@ -671,12 +681,17 @@ def slide_impact(prs):
 
 def slide_close(prs):
     s = new_slide(prs)
-    shape(s, MSO_SHAPE.HEXAGON, M, 0.42, 0.26, 0.26, fill=CYAN)
-    text(s, M + 0.38, 0.4, 5.2, 0.3, "PROJECT SENTINEL", 9, MUTED,
-         bold=True, spc=1.6, anchor=MSO_ANCHOR.MIDDLE)
-    text(s, M, 0.9, 8.5, 0.26, "THANK YOU", 9.5, CYAN, bold=True, spc=1.8)
-    text(s, M, 1.18, 8.6, 0.62, "Sentinel is running right now", 30, TEXT, bold=True)
-    shape(s, MSO_SHAPE.RECTANGLE, M, 1.94, 1.1, 0.05, fill=CYAN)
+    mark = shape(s, MSO_SHAPE.HEXAGON, M, 0.42, 0.26, 0.26, fill=CYAN)
+    mark.name = "BrandMark"
+    brand = text(s, M + 0.38, 0.4, 5.2, 0.3, "PROJECT SENTINEL", 9, MUTED,
+                 bold=True, spc=1.6, anchor=MSO_ANCHOR.MIDDLE)
+    brand.name = "Brand"
+    kick = text(s, M, 0.9, 8.5, 0.26, "THANK YOU", 9.5, CYAN, bold=True, spc=1.8)
+    kick.name = "Kicker"
+    heading = text(s, M, 1.18, 8.6, 0.62, "Sentinel is running right now", 30, TEXT, bold=True)
+    heading.name = "Title"
+    rule = shape(s, MSO_SHAPE.RECTANGLE, M, 1.94, 1.1, 0.05, fill=CYAN)
+    rule.name = "TitleRule"
 
     rows = [
         ("LIVE DEMO", "project-sentinel-lia3.onrender.com"),
