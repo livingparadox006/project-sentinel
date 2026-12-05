@@ -42,7 +42,7 @@ monitoring a separate instrumented demo application over HTTP.
 | `app/detector.py` | Thresholds + z-score over a rolling window |
 | `app/evidence.py` | Build the evidence pack `E1…En` |
 | `app/llm.py` | Gemini/Groq calls, schema validation, template fallback |
-| `app/playbooks.py` | Knowledge base + weighted fuzzy matching |
+| `app/playbooks.py` | 200-entry knowledge base + weighted fuzzy matching |
 | `app/risk.py` | Beast-level classification (monotonic, allowlist) |
 | `app/engine.py` | Orchestration of the whole pipeline |
 | `app/executor.py` | Allowlisted actions only |
@@ -63,6 +63,13 @@ monitoring a separate instrumented demo application over HTTP.
 
 The audit chain: `hash = SHA256(prev_hash | ts | actor | event | payload)` with `prev_hash = GENESIS`
 for the first entry. `/api/audit/verify` recomputes the whole chain.
+
+## Knowledge base
+
+`data/playbooks.json` holds **200 de-duplicated playbooks across 39 operational domains**. Each
+entry carries `detection`, `cause`, `solution`, `action`, `approval`, `verification`. Matching is
+weighted token overlap (name 3, topic 2, detection 3, cause 1, solution 1); score ≥ 0.35 counts as
+exact, anything below is fuzzy and forces the risk level to at least **Tiger**.
 
 ## Risk model (beast levels)
 

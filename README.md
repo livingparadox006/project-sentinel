@@ -23,10 +23,16 @@ Sentinel watches a server/application, and when something breaks it:
 7. **Verifies** the fix really worked, auto-rolls back if not, and retries an alternative
 8. **Records** everything in a tamper-evident hash-chained audit trail
 
-Plus two extras:
+Plus three extras:
 
 - **Pre-change guard**: before you change a config, Sentinel predicts what will break.
 - **God-level lockdown**: containment (quarantine + traffic block + manual unlock), never destruction.
+- **Operator inbox**: every incident arrives as a ranked decision — what happened, how to fix it,
+  how it was fixed, and which patches are still pending.
+
+The knowledge base ships with **200 playbooks across 39 domains** (detection, cause, fix, allowlisted
+action, approval gate, verification). When nothing matches exactly, weighted fuzzy matching finds the
+nearest problems and the uncertainty raises the risk level instead of auto-executing.
 
 ## Beast levels
 
@@ -96,7 +102,7 @@ Demo app (instrumented, fault injection)  ←HTTP→  Sentinel (FastAPI)
                                                          SQLite
 ```
 
-Pitch deck: [`PROJECT SENTINEL - Pitch Deck.pptx`](PROJECT%20SENTINEL%20-%20Pitch%20Deck.pptx) (10 slides, 16:9, Morph transitions).
+Pitch deck: [`PROJECT SENTINEL - Pitch Deck.pptx`](PROJECT%20SENTINEL%20-%20Pitch%20Deck.pptx) (16 slides, 16:9, Morph transitions).
 
 Full details in [`docs/architecture.md`](docs/architecture.md) and [`docs/ai-implementation.md`](docs/ai-implementation.md).
 

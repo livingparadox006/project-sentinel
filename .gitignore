@@ -14,3 +14,6 @@ demo_app/config.json
 
 # screenshots / local artifacts
 Screenshot*.png
+
+# Office lock files
+~$*
