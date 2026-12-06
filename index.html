@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Sentinel — Team Spartans (TRIV224)</title>
+<style>
+  :root { --bg:#080d18; --panel:#0e1626; --line:#1d2b45; --text:#e8eefc; --muted:#93a4c4; --cyan:#2ee6c5; --red:#ff5c6c; }
+  * { box-sizing: border-box; }
+  body {
+    margin:0; min-height:100vh; color:var(--text);
+    background:
+      radial-gradient(900px 500px at 15% -10%, rgba(46,230,197,.14), transparent 60%),
+      radial-gradient(700px 420px at 100% 0%, rgba(255,92,108,.10), transparent 55%),
+      var(--bg);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height:1.5;
+  }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 48px 22px 64px; }
+  .brand { display:flex; align-items:center; gap:10px; color:var(--cyan); font-weight:700; letter-spacing:.18em; font-size:12px; text-transform:uppercase; }
+  .dot { width:9px; height:9px; border-radius:50%; background:var(--cyan); box-shadow:0 0 16px var(--cyan); }
+  h1 { font-size: clamp(34px, 6vw, 62px); line-height:1.02; letter-spacing:-.02em; margin: 18px 0 12px; }
+  h1 span { color: var(--cyan); }
+  .sub { color: var(--muted); font-size: clamp(15px, 2vw, 19px); max-width: 760px; margin: 0 0 28px; }
+  .meta { display:flex; flex-wrap:wrap; gap:8px; margin: 0 0 34px; }
+  .pill { border:1px solid var(--line); background: rgba(255,255,255,.02); color:var(--muted); padding:6px 12px; border-radius:999px; font-size:13px; }
+  .pill b { color: var(--text); font-weight:600; }
+  .player { border:1px solid var(--line); border-radius:16px; overflow:hidden; background:#000; box-shadow: 0 24px 70px rgba(0,0,0,.45); }
+  video { display:block; width:100%; height:auto; }
+  .caption { color:var(--muted); font-size:13px; margin: 10px 2px 30px; }
+  .actions { display:flex; flex-wrap:wrap; gap:12px; }
+  a.btn {
+    display:inline-flex; align-items:center; gap:9px; text-decoration:none;
+    padding:12px 18px; border-radius:10px; font-weight:650; font-size:15px;
+    border:1px solid var(--line); color:var(--text); background: rgba(255,255,255,.03);
+    transition: transform .15s ease, border-color .15s ease, background .15s ease;
+  }
+  a.btn:hover { transform: translateY(-1px); border-color:#33507a; background: rgba(255,255,255,.06); }
+  a.primary { background: var(--cyan); border-color: var(--cyan); color:#04241f; }
+  a.primary:hover { background:#5cf0d4; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap:14px; margin: 34px 0 0; }
+  .card { border:1px solid var(--line); background: var(--panel); border-radius:12px; padding:16px 18px; }
+  .card h3 { margin:0 0 6px; font-size:14px; letter-spacing:.04em; text-transform:uppercase; color:var(--cyan); }
+  .card p { margin:0; color:var(--muted); font-size:14px; }
+  footer { margin-top:40px; padding-top:18px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; display:flex; flex-wrap:wrap; gap:8px 20px; justify-content:space-between; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color:#cfe0ff; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><span class="dot"></span> Project Sentinel</div>
+  <h1>Detect. Explain. Repair. <span>Prove it.</span></h1>
+  <p class="sub">Autonomous AI operations: an alert becomes an evidence-cited diagnosis, a risk-ranked decision, a safe repair — and a measured recovery.</p>
+  <div class="meta">
+    <span class="pill">Team <b>Spartans</b></span>
+    <span class="pill">Team ID <b>TRIV224</b></span>
+    <span class="pill"><b>TRIVORA 2026</b> · Generative AI × Cloud</span>
+    <span class="pill">1:58 demo · 720p · narrated</span>
+  </div>
+
+  <div class="player">
+    <video controls preload="metadata" playsinline
+           src="PROJECT%20SENTINEL%20-%20Demo%20Final.mp4">
+      Your browser does not support the video tag.
+      <a href="PROJECT%20SENTINEL%20-%20Demo%20Final.mp4">Download the demo (MP4)</a>.
+    </video>
+  </div>
+  <p class="caption">Full walkthrough: CPU runaway → Tiger approval → verified recovery · Change Guard → Demon → auto-revert · God-level lockdown · 200 playbooks · 7/7 eval.</p>
+
+  <div class="actions">
+    <a class="btn primary" href="https://project-sentinel-lia3.onrender.com" target="_blank" rel="noopener">Open the live demo →</a>
+    <a class="btn" href="https://github.com/livingparadox006/project-sentinel" target="_blank" rel="noopener">Source code</a>
+    <a class="btn" href="PROJECT%20SENTINEL%20-%20Pitch%20Deck.pptx">Pitch deck (PPTX)</a>
+    <a class="btn" href="PROJECT%20SENTINEL%20-%20Demo%20Final.mp4" download>Download MP4</a>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h3>Closed loop</h3><p>Detect · diagnose · decide · act · verify — no fix is trusted until it is measured.</p></div>
+    <div class="card"><h3>Risk that only rises</h3><p>Wolf → Tiger → Demon → Dragon → God. The AI can raise risk, never lower it.</p></div>
+    <div class="card"><h3>200 playbooks</h3><p>Across 39 domains, with fuzzy matching that raises risk when it is unsure.</p></div>
+    <div class="card"><h3>Proof</h3><p>7 scenarios × 5 dimensions: 7/7 detected, diagnosed, evidenced, actioned, recovered.</p></div>
+  </div>
+
+  <footer>
+    <span>Team Spartans · TRIV224 · Subash Chandra Bose S B G · Muralibabu K · Priyadharshini S · Madhusri G</span>
+    <span><a href="mailto:subashchanderboss555@gmail.com" style="color:var(--cyan);text-decoration:none">subashchanderboss555@gmail.com</a></span>
+  </footer>
+</div>
+</body>
+</html>
