@@ -259,6 +259,7 @@ Files:
 - `PROJECT SENTINEL - Demo Final.mp4` — primary (en-US-AndrewNeural)
 - `PROJECT SENTINEL - Demo Final (Brian alt).mp4` — alternate voice (en-US-BrianNeural)
 - `docs/demo-subtitles.srt` — the 12 burned-in cues, for re-use or re-upload
+- Watch page: <https://livingparadox006.github.io/project-sentinel/>
 
 ### Scene map and narration
 

@@ -18,7 +18,7 @@ Built for **TRIVORA 2026** (Generative AI × Cloud, 5–6 Dec 2026) · Challenge
 | Cloud deployment | Render, Singapore, free plan, HTTPS |
 | Architecture documentation | [`docs/architecture.md`](docs/architecture.md) |
 | AI implementation | [`docs/ai-implementation.md`](docs/ai-implementation.md) |
-| Reproducible demonstration | [`PROJECT SENTINEL - Demo Final.mp4`](PROJECT%20SENTINEL%20-%20Demo%20Final.mp4) (1:58, narrated) · **Demo in 2 minutes** below · [`docs/video-script.md`](docs/video-script.md) |
+| Reproducible demonstration | [Watch the 1:58 demo](https://livingparadox006.github.io/project-sentinel/) · [MP4](PROJECT%20SENTINEL%20-%20Demo%20Final.mp4) · **Demo in 2 minutes** below |
 | Source code + setup | This repository, `README.md` |
 | Pitch deck | [`PROJECT SENTINEL - Pitch Deck.pptx`](PROJECT%20SENTINEL%20-%20Pitch%20Deck.pptx) |
 | Disclosures | FastAPI · Uvicorn · httpx · Gemini/Groq · references in `docs/ai-implementation.md` |
@@ -119,7 +119,7 @@ Demo app (instrumented, fault injection)  ←HTTP→  Sentinel (FastAPI)
 
 Pitch deck: [`PROJECT SENTINEL - Pitch Deck.pptx`](PROJECT%20SENTINEL%20-%20Pitch%20Deck.pptx) (16 slides, 16:9, Morph transitions).
 
-Demo video: [`PROJECT SENTINEL - Demo Final.mp4`](PROJECT%20SENTINEL%20-%20Demo%20Final.mp4) (1:58, 720p, AI narration timed to the deck walkthrough).
+Demo video: **<https://livingparadox006.github.io/project-sentinel/>** · [`PROJECT SENTINEL - Demo Final.mp4`](PROJECT%20SENTINEL%20-%20Demo%20Final.mp4) (1:58, 720p, AI narration + matching subtitles).
 
 Demo video script: [`docs/video-script.md`](docs/video-script.md) (shot-by-shot narration, exact demo click path, 60-second cut).
 
